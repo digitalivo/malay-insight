@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perbandingan Iklan TikTok Malaysia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --white: #fefefe;
+    --off: #f5f3ee;
+    --border: #e2ddd5;
+    --text: #1c1a16;
+    --muted: #7a7670;
+    --faint: #c0bdb6;
+    --green: #2d6e4f;
+    --green-bg: #eaf2ec;
+    --teal: #1a6070;
+    --teal-bg: #e4f0f3;
+    --gold: #c49a2a;
+    --gold-light: #fdf6e3;
+    --accent: #b84c1c;
+  }
+
+  html { background: var(--white); }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    color: var(--text);
+    background: var(--white);
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 64px 44px 100px;
+  }
+
+  /* ── HEADER ── */
+  .header { margin-bottom: 60px; }
+
+  .eyebrow {
+    font-family: 'Lato', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 18px;
+  }
+
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: 44px;
+    line-height: 1.12;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .title em {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 14px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+
+  .divider {
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin: 26px 0;
+  }
+
+  /* ── SUMMARY CARDS ── */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-bottom: 60px;
+  }
+
+  .summary-card {
+    background: var(--white);
+    padding: 30px 22px;
+  }
+
+  .sc-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .sc-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--text);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .sc-growth {
+    font-size: 11.5px;
+    color: var(--green);
+    font-weight: 400;
+  }
+
+  .sc-prev {
+    font-size: 10.5px;
+    color: var(--faint);
+    margin-top: 3px;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 22px;
+    margin-bottom: 18px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.03em;
+  }
+  .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-ly { background: var(--faint); }
+  .dot-ty { background: var(--text); }
+
+  /* ── TABLE ── */
+  .table-wrap { width: 100%; }
+
+  .table-head {
+    display: grid;
+    grid-template-columns: 150px 1fr 1fr 80px 80px 96px;
+    border-bottom: 2px solid var(--text);
+    padding-bottom: 10px;
+    margin-bottom: 2px;
+  }
+
+  .th {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: 0 8px;
+  }
+  .th:first-child { padding-left: 0; }
+
+  .table-row {
+    display: grid;
+    grid-template-columns: 150px 1fr 1fr 80px 80px 96px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+    transition: background 0.15s;
+  }
+  .table-row:hover {
+    background: var(--off);
+    margin: 0 -16px;
+    padding: 15px 16px;
+  }
+
+  .state {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    padding-top: 2px;
+  }
+  .rank {
+    font-size: 10px;
+    color: var(--faint);
+    font-weight: 300;
+    font-family: 'Lato', sans-serif;
+    margin-top: 2px;
+  }
+
+  .cell { padding: 0 8px; }
+
+  .val-ly {
+    font-size: 11px;
+    color: var(--faint);
+    margin-bottom: 3px;
+    font-weight: 300;
+  }
+  .val-ty {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .bar-track {
+    width: 100%;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 2px;
+  }
+  .bar-fill-ly { height: 3px; background: var(--faint); border-radius: 2px; }
+  .bar-fill-ty { height: 3px; background: var(--text); border-radius: 2px; }
+
+  .ctr-ly { font-size: 11px; color: var(--faint); margin-bottom: 3px; font-weight: 300; }
+  .ctr-ty { font-size: 13px; font-weight: 700; }
+
+  .growth-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--green);
+    background: var(--green-bg);
+    padding: 4px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .growth-badge.mega {
+    background: var(--teal-bg);
+    color: var(--teal);
+  }
+
+  /* ── CHARTS ── */
+  .chart-section { margin-top: 60px; }
+
+  .chart-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 24px;
+  }
+
+  .chart-card {
+    border: 1px solid var(--border);
+    padding: 28px 26px;
+    background: var(--white);
+  }
+
+  .chart-title {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+
+  .bar-chart { display: flex; flex-direction: column; gap: 9px; }
+
+  .bc-row { display: flex; align-items: center; gap: 10px; }
+  .bc-label {
+    font-size: 11px;
+    color: var(--muted);
+    width: 116px;
+    flex-shrink: 0;
+    text-align: right;
+    font-weight: 300;
+  }
+  .bc-bar-wrap {
+    flex: 1;
+    height: 20px;
+    background: var(--off);
+    position: relative;
+    overflow: hidden;
+    border-radius: 2px;
+  }
+  .bc-bar-ty {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 6px;
+    background: linear-gradient(90deg, var(--text) 0%, #5a5650 100%);
+    border-radius: 2px;
+  }
+  .bc-val {
+    font-size: 11px;
+    color: var(--text);
+    font-weight: 700;
+    width: 70px;
+    text-align: right;
+  }
+
+  /* ── KURS NOTE ── */
+  .kurs-note {
+    display: inline-block;
+    font-size: 11px;
+    color: var(--gold);
+    background: var(--gold-light);
+    border: 1px solid #e8d8a0;
+    padding: 6px 14px;
+    border-radius: 4px;
+    margin-top: 6px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 72px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-note { font-size: 11px; color: var(--faint); font-weight: 300; }
+  .tiktok-logo {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="eyebrow">Laporan Performa Iklan &nbsp;·&nbsp; Malaysia</div>
+  <h1 class="title">Perbandingan Iklan TikTok<br><em>Tahun Lalu vs Tahun Ini</em></h1>
+  <div class="divider"></div>
+  <p class="subtitle">Data mencakup 15 subregion Malaysia &nbsp;·&nbsp; Semua angka dalam Rupiah Indonesia (IDR)</p>
+  <span class="kurs-note">Kurs konversi: 1 MYR = Rp 4.335 &nbsp;·&nbsp; per 17 April 2026</span>
+</div>
+
+<!-- SUMMARY CARDS -->
+<div class="summary-grid">
+  <div class="summary-card">
+    <div class="sc-label">Total Pengeluaran</div>
+    <div class="sc-value">Rp 17,55M</div>
+    <div class="sc-growth">↑ +2.013% dari tahun lalu</div>
+    <div class="sc-prev">sebelumnya Rp 858jt</div>
+  </div>
+  <div class="summary-card">
+    <div class="sc-label">Total Tayangan</div>
+    <div class="sc-value">716rb</div>
+    <div class="sc-growth">↑ +9.851% dari tahun lalu</div>
+    <div class="sc-prev">sebelumnya 7.218</div>
+  </div>
+  <div class="summary-card">
+    <div class="sc-label">Rata-rata CTR</div>
+    <div class="sc-value">28,7%</div>
+    <div class="sc-growth">↑ Naik dari 3,3%</div>
+    <div class="sc-prev">tahun lalu 3,3%</div>
+  </div>
+  <div class="summary-card">
+    <div class="sc-label">Rata-rata CVR</div>
+    <div class="sc-value">23,8%</div>
+    <div class="sc-growth">↑ Dari 0% menjadi aktif</div>
+    <div class="sc-prev">tahun lalu tidak ada</div>
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="section-label">Performa per Subregion</div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot dot-ly"></div>Tahun Lalu</div>
+  <div class="legend-item"><div class="legend-dot dot-ty"></div>Tahun Ini</div>
+</div>
+
+<div class="table-wrap">
+  <div class="table-head">
+    <div class="th">Negeri</div>
+    <div class="th" style="padding-left:8px">Pengeluaran</div>
+    <div class="th" style="padding-left:8px">Tayangan</div>
+    <div class="th" style="padding-left:8px">CTR</div>
+    <div class="th" style="padding-left:8px">CVR</div>
+    <div class="th" style="padding-left:8px">Pertumbuhan</div>
+  </div>
+  <div id="table-body"></div>
+</div>
+
+<!-- CHARTS -->
+<div class="chart-section">
+  <div class="section-label">Visualisasi Pertumbuhan</div>
+  <div class="chart-grid">
+    <div class="chart-card">
+      <div class="chart-title">Pengeluaran Iklan — Tahun Ini (IDR)</div>
+      <div class="bar-chart" id="spend-chart"></div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Tingkat Klik (CTR) — Tahun Ini</div>
+      <div class="bar-chart" id="ctr-chart"></div>
+    </div>
+  </div>
+</div>
+
+<div class="footer">
+  <span class="footer-note">Sumber: Data internal iklan TikTok Malaysia &nbsp;·&nbsp; Hanya mencakup subregion Malaysia &nbsp;·&nbsp; Kurs 1 MYR = Rp 4.335</span>
+  <span class="tiktok-logo">TikTok Ads</span>
+</div>
+
+<script>
+// Kurs: 1 MYR = 4335 IDR (17 April 2026)
+const KURS = 4335;
+
+const rawData = [
+  { name: 'Selangor',     lyC: 84025,  tyC: 1597620, lyI: 5724,  tyI: 206372, lyCTR: 3.06, tyCTR: 26.9, tyCVR: 22.2 },
+  { name: 'Johor',        lyC: 20504,  tyC: 663799,  lyI: 1210,  tyI: 101673, lyCTR: 3.39, tyCTR: 30.5, tyCVR: 25.5 },
+  { name: 'Sabah',        lyC: 12877,  tyC: 535996,  lyI: 649,   tyI: 86241,  lyCTR: 4.16, tyCTR: 27.4, tyCVR: 22.8 },
+  { name: 'Kuala Lumpur', lyC: 22883,  tyC: 458701,  lyI: 1599,  tyI: 58992,  lyCTR: 3.00, tyCTR: 24.7, tyCVR: 20.4 },
+  { name: 'Sarawak',      lyC: 6500,   tyC: 415524,  lyI: 473,   tyI: 60566,  lyCTR: 2.75, tyCTR: 28.6, tyCVR: 23.9 },
+  { name: 'Kelantan',     lyC: 2472,   tyC: 240876,  lyI: 456,   tyI: 38106,  lyCTR: 1.54, tyCTR: 30.5, tyCVR: 25.3 },
+  { name: 'Pahang',       lyC: 4609,   tyC: 220457,  lyI: 330,   tyI: 33416,  lyCTR: 2.73, tyCTR: 29.8, tyCVR: 24.8 },
+  { name: 'Perak',        lyC: 10437,  tyC: 215133,  lyI: 663,   tyI: 31982,  lyCTR: 3.62, tyCTR: 29.9, tyCVR: 24.8 },
+  { name: 'Kedah',        lyC: 10306,  tyC: 214850,  lyI: 642,   tyI: 32540,  lyCTR: 3.27, tyCTR: 30.1, tyCVR: 25.2 },
+  { name: 'N. Sembilan',  lyC: 5168,   tyC: 196567,  lyI: 305,   tyI: 28204,  lyCTR: 3.28, tyCTR: 28.3, tyCVR: 23.8 },
+  { name: 'Melaka',       lyC: 4244,   tyC: 155767,  lyI: 233,   tyI: 21990,  lyCTR: 3.86, tyCTR: 28.2, tyCVR: 23.8 },
+  { name: 'Penang',       lyC: 7416,   tyC: 150205,  lyI: 473,   tyI: 19194,  lyCTR: 3.38, tyCTR: 26.3, tyCVR: 21.9 },
+  { name: 'Terengganu',   lyC: 4353,   tyC: 124308,  lyI: 334,   tyI: 18165,  lyCTR: 3.29, tyCTR: 30.2, tyCVR: 24.7 },
+  { name: 'Perlis',       lyC: 1099,   tyC: 30197,   lyI: 49,    tyI: 4554,   lyCTR: 4.08, tyCTR: 28.7, tyCVR: 23.1 },
+  { name: 'Putrajaya',    lyC: 1588,   tyC: 22125,   lyI: 63,    tyI: 2653,   lyCTR: 4.76, tyCTR: 24.0, tyCVR: 19.8 },
+];
+
+// Konversi ke IDR
+const data = rawData.map(d => ({
+  ...d,
+  lyC_idr: Math.round(d.lyC * KURS),
+  tyC_idr: Math.round(d.tyC * KURS),
+}));
+
+const maxC = Math.max(...data.map(d => d.tyC_idr));
+const maxI = Math.max(...data.map(d => d.tyI));
+
+function fmtIDR(v) {
+  if (v >= 1_000_000_000) return 'Rp ' + (v / 1_000_000_000).toFixed(2) + 'M';
+  if (v >= 1_000_000)     return 'Rp ' + (v / 1_000_000).toFixed(1) + 'jt';
+  if (v >= 1_000)         return 'Rp ' + Math.round(v / 1_000) + 'rb';
+  return 'Rp ' + v.toLocaleString('id');
+}
+function fmtI(v) {
+  if (v >= 1_000_000) return (v / 1_000_000).toFixed(1) + 'jt';
+  if (v >= 1_000)     return Math.round(v / 1_000) + 'rb';
+  return v;
+}
+
+const tbody = document.getElementById('table-body');
+data.forEach((d, i) => {
+  const growth = Math.round((d.tyC - d.lyC) / d.lyC * 100);
+  const growthStr = growth > 9999 ? '>9.999%' : '+' + growth.toLocaleString('id') + '%';
+  const isMega = growth > 2000;
+  const barLyC = Math.round(d.lyC_idr / maxC * 100);
+  const barTyC = Math.round(d.tyC_idr / maxC * 100);
+  const barLyI = Math.round(d.lyI / maxI * 100);
+  const barTyI = Math.round(d.tyI / maxI * 100);
+
+  const row = document.createElement('div');
+  row.className = 'table-row';
+  row.innerHTML = `
+    <div>
+      <div class="state">${d.name}</div>
+      <div class="rank">#${i + 1}</div>
+    </div>
+    <div class="cell">
+      <div class="val-ly">${fmtIDR(d.lyC_idr)}</div>
+      <div class="val-ty">${fmtIDR(d.tyC_idr)}</div>
+      <div class="bar-track"><div class="bar-fill-ly" style="width:${barLyC}%"></div></div>
+      <div class="bar-track"><div class="bar-fill-ty" style="width:${barTyC}%"></div></div>
+    </div>
+    <div class="cell">
+      <div class="val-ly">${fmtI(d.lyI)}</div>
+      <div class="val-ty">${fmtI(d.tyI)}</div>
+      <div class="bar-track"><div class="bar-fill-ly" style="width:${barLyI}%"></div></div>
+      <div class="bar-track"><div class="bar-fill-ty" style="width:${barTyI}%"></div></div>
+    </div>
+    <div class="cell">
+      <div class="ctr-ly">${d.lyCTR.toFixed(1)}%</div>
+      <div class="ctr-ty">${d.tyCTR.toFixed(1)}%</div>
+    </div>
+    <div class="cell">
+      <div class="ctr-ly">—</div>
+      <div class="ctr-ty">${d.tyCVR.toFixed(1)}%</div>
+    </div>
+    <div class="cell">
+      <span class="growth-badge ${isMega ? 'mega' : ''}">↑ ${growthStr}</span>
+    </div>
+  `;
+  tbody.appendChild(row);
+});
+
+// Spend chart (top 8)
+const spendChart = document.getElementById('spend-chart');
+const top8 = data.slice(0, 8);
+const maxSpend = top8[0].tyC_idr;
+top8.forEach(d => {
+  const w = Math.round(d.tyC_idr / maxSpend * 100);
+  const div = document.createElement('div');
+  div.className = 'bc-row';
+  div.innerHTML = `
+    <div class="bc-label">${d.name}</div>
+    <div class="bc-bar-wrap">
+      <div class="bc-bar-ty" style="width:${w}%"></div>
+    </div>
+    <div class="bc-val">${fmtIDR(d.tyC_idr)}</div>
+  `;
+  spendChart.appendChild(div);
+});
+
+// CTR chart sorted desc
+const ctrChart = document.getElementById('ctr-chart');
+const byCTR = [...data].sort((a, b) => b.tyCTR - a.tyCTR).slice(0, 8);
+const maxCTR = byCTR[0].tyCTR;
+byCTR.forEach(d => {
+  const w = Math.round(d.tyCTR / maxCTR * 100);
+  const div = document.createElement('div');
+  div.className = 'bc-row';
+  div.innerHTML = `
+    <div class="bc-label">${d.name}</div>
+    <div class="bc-bar-wrap">
+      <div class="bc-bar-ty" style="width:${w}%"></div>
+    </div>
+    <div class="bc-val">${d.tyCTR.toFixed(1)}%</div>
+  `;
+  ctrChart.appendChild(div);
+});
+</script>
+</body>
+</html>
